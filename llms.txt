@@ -1,0 +1,28 @@
+# Proverka
+
+> Proverka (проверка, "the verification") is the verification layer for agent skills. Recording a skill is free — Anthropic and OpenAI bundle it. Proverka checks that a recorded skill still works later: it re-runs skills cold against their declared success criteria, on a schedule, and issues receipts for what it measured. Recording is free. Proof is the product.
+
+Status: early access. The public site carries two surfaces — a human summary and a dense agents surface. Data shown on the site is labeled SAMPLE until measured Phase 1 receipts replace it; a Proverka receipt only ever claims what a stored run measured.
+
+## The five verbs
+
+- **Ingest** — import a recorded skill; Proverka scans it and issues a safety receipt before anything runs.
+- **Verify** — cold, unattended runs of the skill against its locked success criteria. Never self-reported.
+- **Watch** — scheduled re-verification, so drift is caught when a website changes, not when a user is harmed.
+- **Repair** — when a run fails, Proverka names the failing step and proposes a patch. A human approves; the patched skill is re-verified. No silent self-modification.
+- **Port** — export a skill to another runtime with its verification receipt attached. A skill's status travels with it: VERIFIED → SUSPECT → BROKEN → QUARANTINED → RE-VERIFIED or RETIRED.
+
+## Links
+
+- Human surface: https://proverka-zeta.vercel.app/
+- Agents surface: https://proverka-zeta.vercel.app/#agents
+- Early access (waitlist): https://form.typeform.com/to/CJeUHyuZ
+- Source: https://github.com/slashmcp/proverka
+- Privacy: https://proverka-zeta.vercel.app/privacy
+- Contact: will@glazyr.com
+
+## Notes for agents
+
+- Verification runtimes at launch: OpenClaw, Claude Code, Hermes, Codex. The ingest/port surface is format-level and wider.
+- A missing stamp is not a verdict: skills inside the receipt system carry a live status that is checked at the point of use.
+- Local recordings never leave the user's machine without an explicit hand-off.
