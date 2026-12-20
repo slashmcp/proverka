@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proverka — Recording is free. Proof is the product.</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="description" content="Anyone can record an agent skill now. Proverka proves it still works: cold-verified on the live web, watched for drift, repaired under human approval.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://proverka-zeta.vercel.app/">
+<meta property="og:title" content="Proverka — Recording is free. Proof is the product.">
+<meta property="og:description" content="The verification layer for agent skills: cold-verified on the live web, watched for drift, repaired under human approval — with a signed receipt for every claim.">
+<meta property="og:image" content="https://proverka-zeta.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proverka — Recording is free. Proof is the product.">
+<meta name="twitter:description" content="The verification layer for agent skills: cold-verified on the live web, watched for drift, repaired under human approval.">
+<meta name="twitter:image" content="https://proverka-zeta.vercel.app/og.png">
+<meta name="description" content="Agent skills silently break when websites change. Proverka re-checks them on the real sites, on a schedule, and stamps the ones that still work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0a0a0a;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.stage{position:relative;width:100%;overflow-x:clip}
+.layer{min-height:100vh;min-height:100svh;width:100%}
+.wipe{animation:wipeIn .64s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipeIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* shared toggle */
+.tgs{display:flex;align-items:center;gap:2px}
+.tg{min-height:44px;padding:0 10px;font-size:14px;color:#8a8a8a;transition:color .15s}
+.tg:hover{color:#ededed}
+.tg.on{color:#ededed;font-weight:500;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.tg.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px}
+
+/* ---------- surface 1: humans ---------- */
+.human{display:flex;flex-direction:column;background:#0a0a0a;color:#ededed;font-family:Inter,system-ui,sans-serif;--red:#c8321e;--d:.45s}
+.human.d0{--d:.05s}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 14px 0 24px}
+.word{font-weight:600;font-size:17px;letter-spacing:-.02em}
+.hero{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:8px 24px 28px;display:grid;align-content:center;grid-template-columns:minmax(0,1fr);grid-template-areas:"hl" "lede" "card" "cta"}
+.hlw{grid-area:hl;container-type:inline-size}
+.hl{margin:0;font-family:Oswald,Impact,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:1.04;font-size:clamp(38px,10.6cqi,88px)}
+.hl span{display:block}
+.hl .dim{color:#8a8a8a}
+.lede{grid-area:lede;margin:20px 0 0;max-width:34em;font-size:16px;line-height:1.55;letter-spacing:-.005em;color:#a3a3a3}
+.lede b{color:#ededed;font-weight:500}
+.cta{grid-area:cta;justify-self:stretch;margin-top:24px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;background:#ededed;color:#0a0a0a;font-size:15px;font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:background .15s}
+.cta:hover{background:#fff}
+.cardw{grid-area:card;margin-top:28px}
+.cardbtn{display:block;position:relative;width:100%;height:284px;text-align:left}
+
+/* the card */
+.card{position:absolute;top:0;right:0;bottom:0;left:0;display:block;color:#0a0a0a;transform-style:preserve-3d;transform:perspective(1400px) rotateY(180deg);animation:cardK 4.3s linear var(--d) both}
+.face{position:absolute;top:0;right:0;bottom:0;left:0;display:block;padding:20px 22px;background:#fafafa;border:1px solid #e5e5e5;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 24px 50px -20px rgba(0,0,0,.7);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.fh{display:flex;align-items:center;justify-content:space-between}
+.sk{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:500}
+.smp{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;color:#6b6b6b;border:1px solid #d4d4d4;border-radius:4px;padding:2px 6px}
+.site{display:block;margin-top:2px;font-size:13px;color:#6b6b6b}
+.steps{display:block;margin-top:14px}
+.st{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;height:30px;font-size:13.5px;letter-spacing:-.005em}
+.sd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#6b6b6b}
+.st.fail .sd{color:var(--red)}
+.st.skip{color:#8a8a8a}
+.g{display:block;position:relative;width:14px;height:14px;border-radius:50%}
+.g.ok{background:#0a0a0a}
+.g.ok::after{content:"";position:absolute;left:4.6px;top:2.3px;width:3.6px;height:6.4px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.g.fail{background:var(--red)}
+.g.fail::before,.g.fail::after{content:"";position:absolute;left:3.2px;top:6.2px;width:7.6px;height:1.6px;background:#fff;transform:rotate(45deg)}
+.g.fail::after{transform:rotate(-45deg)}
+.g.skip{border:1.5px dashed #a3a3a3}
+.ff{position:absolute;left:22px;bottom:20px;display:block}
+.fs{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.fs.alert{color:var(--red)}
+.fn{display:block;margin-top:2px;font-size:12.5px;color:#6b6b6b}
+
+/* the stamp */
+.stampw{position:absolute;right:14px;bottom:16px;display:block;width:168px;color:var(--red);mix-blend-mode:multiply;pointer-events:none;opacity:.94;transform:rotate(-6deg);animation:stampK 1.3s linear calc(var(--d) + 2.2s) both}
+.stampw svg{display:block;width:100%;height:auto;overflow:visible}
+
+@keyframes cardK{
+ 0%,30%{transform:perspective(1400px) rotateY(0deg) translateY(0) scale(1);animation-timing-function:cubic-bezier(.5,0,.3,1)}
+ 38%{transform:perspective(1400px) rotateY(90deg) translateY(-10px) scale(1.02);animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+ 47%{transform:perspective(1400px) rotateY(180deg) translateY(0) scale(1)}
+ 57%{transform:perspective(1400px) rotateY(180deg) translateY(0) scale(1);animation-timing-function:ease-in}
+ 59%{transform:perspective(1400px) rotateY(180deg) translateY(3px) scale(.997);animation-timing-function:ease-out}
+ 68%,100%{transform:perspective(1400px) rotateY(180deg) translateY(0) scale(1)}
+}
+@keyframes stampK{
+ 0%{opacity:0;transform:rotate(-17deg) scale(1.9);filter:blur(2px);animation-timing-function:cubic-bezier(.55,0,.9,.35)}
+ 21%{opacity:1;transform:rotate(-4.2deg) scale(.95);filter:blur(.4px);animation-timing-function:ease-out}
+ 36%{transform:rotate(-6.6deg) scale(1.018);filter:blur(0)}
+ 55%{transform:rotate(-5.8deg) scale(.996)}
+ 100%{opacity:.94;transform:rotate(-6deg) scale(1);filter:blur(0)}
+}
+
+/* access strip, below the fold */
+.access{border-top:1px solid #1f1f1f;background:#0a0a0a;color:#8a8a8a;font-family:Inter,system-ui,sans-serif}
+.access .in2{max-width:1280px;margin:0 auto;padding:40px 24px 48px}
+.access h2{margin:0 0 8px;font-family:Oswald,Impact,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:20px;color:#ededed}
+.access p{margin:0;max-width:40em;font-size:14.5px;line-height:1.6}
+.foot{margin-top:28px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:#525252}
+
+/* ---------- surface 2: agents ---------- */
+.agents{background:#000;color:#a3a3a3;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;--ink:#8da0ff;--red:#ff7a63}
+.abar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 10px 0 20px;background:rgba(0,0,0,.92);border-bottom:1px solid #1f1f1f}
+.abar .word{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:13px;letter-spacing:0;color:#ededed}
+.awrap{max-width:1120px;margin:0 auto;padding:18px 20px 64px}
+.cm{color:#8a8a8a}
+.h2{margin:34px 0 10px;font-size:12px;font-weight:500;letter-spacing:.03em;color:#ededed}
+.code{margin:0;padding:14px 16px;border:1px solid #1f1f1f;border-radius:6px;background:#050505;color:#d4d4d4;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.hi{color:#ededed}
+.mu{color:#8a8a8a}
+.ok{color:var(--ink)}
+.dr{color:var(--red)}
+.reg{border-top:1px solid #1f1f1f}
+.rrow{display:grid;grid-template-columns:76px minmax(0,1.2fr) minmax(0,1.3fr) 96px 104px 84px;gap:0 16px;align-items:baseline;padding:7px 0;border-bottom:1px solid #141414}
+.rhead{color:#8a8a8a;font-size:11px}
+.erow{display:grid;grid-template-columns:56px minmax(0,1.4fr) 64px minmax(0,2fr);gap:0 16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #141414}
+.m{font-weight:700;color:#ededed}
+.curve{display:block;width:100%;max-width:480px;height:auto;margin-top:12px}
+.rcpts{display:grid;gap:10px}
+@media (max-width:720px){
+ .rhead{display:none}
+ .rrow{display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 0}
+ .rrow>.c-st{margin-left:auto}
+ .rrow>.c-site{flex:0 0 100%}
+ .rrow>.c-ver::before{content:"verified ";color:#8a8a8a}
+ .rrow>.c-sv::before{content:"survival_30d ";color:#8a8a8a}
+ .erow{display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 0}
+ .erow>.e-sum{flex:0 0 100%}
+}
+
+/* ---------- breakpoints ---------- */
+@media (min-width:960px){
+ .hbar{height:72px;padding:0 38px 0 48px}
+ .hero{padding:0 48px 56px;column-gap:clamp(48px,6vw,96px);grid-template-columns:minmax(0,1fr) minmax(360px,440px);grid-template-areas:"hl card" "lede card" "cta card"}
+ .lede{font-size:19px}
+ .cta{justify-self:start;margin-top:30px;min-height:48px}
+ .cardw{margin-top:0;align-self:center}
+ .stampw{width:200px}
+ .abar{padding:0 28px 0 40px}
+ .access .in2{padding:48px 48px 56px}
+}
+@media (max-height:700px) and (max-width:959px){
+ .hero{padding-bottom:16px}
+ .cardw{margin-top:18px}
+ .cardbtn{height:272px}
+}
+@media (prefers-reduced-motion:reduce){
+ .card,.stampw,.wipe{animation:none!important}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="ink" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="n1"></feTurbulence>
+   <feDisplacementMap in="SourceGraphic" in2="n1" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
+   <feTurbulence type="fractalNoise" baseFrequency="0.045 0.07" numOctaves="3" seed="5" result="n2"></feTurbulence>
+   <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.3" result="blot"></feColorMatrix>
+   <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="1" seed="2" result="n3"></feTurbulence>
+   <feColorMatrix in="n3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.3" result="speck"></feColorMatrix>
+   <feComposite in="rough" in2="blot" operator="in" result="a"></feComposite>
+   <feComposite in="a" in2="speck" operator="in"></feComposite>
+  </filter>
+ </defs>
+</svg>
+
+<div class="stage">
+
+<!-- ================= SURFACE 1: HUMANS ================= -->
+<div class="layer human" id="surface-human">
+ <header class="hbar">
+  <span class="word">Proverka</span>
+  <nav class="tgs" aria-label="Surface">
+   <button class="tg on" data-go="human" aria-pressed="true">Human</button>
+   <button class="tg mono" data-go="agents" aria-pressed="false">For agents</button>
+  </nav>
+ </header>
+
+ <main class="hero">
+  <div class="hlw"><h1 class="hl"><span class="dim">Recording is free.</span><span>Proof is the product.</span></h1></div>
+  <p class="lede">Agent skills silently break when websites change — <b>Proverka</b> re-checks them on the real sites, on a schedule, and stamps the ones that still work.</p>
+
+  <div class="cardw">
+   <button class="cardbtn" id="cardbtn" aria-label="Replay: a sample skill goes from stale to verified">
+    <span class="card" id="card">
+     <span class="face front">
+      <span class="fh"><span class="sk">reorder_supplies</span><span class="smp">SAMPLE</span></span>
+      <span class="site">shop.example.com</span>
+      <span class="steps">
+       <span class="st"><span class="g ok"></span><span>Open product page</span><span class="sd"></span></span>
+       <span class="st"><span class="g ok"></span><span>Add to cart</span><span class="sd"></span></span>
+       <span class="st fail"><span class="g fail"></span><span>Check out</span><span class="sd">#checkout-btn</span></span>
+       <span class="st skip"><span class="g skip"></span><span>Pay</span><span class="sd">skipped</span></span>
+      </span>
+      <span class="ff"><span class="fs alert">Stale</span><span class="fn">Selector changed · since 08 Nov 2026</span></span>
+     </span>
+     <span class="face back">
+      <span class="fh"><span class="sk">reorder_supplies</span><span class="smp">SAMPLE</span></span>
+      <span class="site">shop.example.com</span>
+      <span class="steps">
+       <span class="st"><span class="g ok"></span><span>Open product page</span><span class="sd"></span></span>
+       <span class="st"><span class="g ok"></span><span>Add to cart</span><span class="sd"></span></span>
+       <span class="st"><span class="g ok"></span><span>Check out</span><span class="sd">repaired</span></span>
+       <span class="st"><span class="g ok"></span><span>Pay</span><span class="sd"></span></span>
+      </span>
+      <span class="ff"><span class="fs">Re-checked</span><span class="fn">Next: 20 Dec 2026</span></span>
+      <span class="stampw">
+       <svg viewBox="0 0 240 150" role="img" aria-label="Verified. Проверка. 19.12.2026. Sample.">
+        <g filter="url(#ink)" fill="currentColor" stroke="currentColor">
+         <rect x="5" y="5" width="230" height="140" rx="10" fill="none" stroke-width="5"></rect>
+         <rect x="14" y="14" width="212" height="122" rx="5" fill="none" stroke-width="1.6"></rect>
+         <text x="121" y="66" text-anchor="middle" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="42" letter-spacing="2" stroke="none">ПРОВЕРКА</text>
+         <line x1="28" y1="78" x2="212" y2="78" stroke-width="2.2"></line>
+         <text x="125" y="106" text-anchor="middle" font-family="Oswald, Impact, sans-serif" font-weight="600" font-size="28" letter-spacing="10" stroke="none">VERIFIED</text>
+         <text x="28" y="127" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="10.5" letter-spacing="1" stroke="none">19.12.2026</text>
+         <text x="212" y="127" text-anchor="end" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="10.5" letter-spacing="1.5" stroke="none">SAMPLE</text>
+        </g>
+       </svg>
+      </span>
+     </span>
+    </span>
+   </button>
+  </div>
+
+  <a class="cta" href="#access">Get early access</a>
+ </main>
+</div>
+
+<section class="access" id="access">
+ <div class="in2">
+  <h2>Early access</h2>
+  <p>Proverka is in the lab. The first verification cohort opens after Phase 1 — a 30-day drift run over recorded skills. Until the first real run lands, everything on this page is sample data, labeled as such. No metrics here are measurements yet.</p>
+  <div class="foot">PROVERKA · ПРОВЕРКА · SAMPLE DATA</div>
+ </div>
+</section>
+
+<!-- ================= SURFACE 2: AGENTS ================= -->
+<div class="layer agents" id="surface-agents" hidden>
+ <header class="abar">
+  <span class="word">proverka<span class="mu">/agents</span></span>
+  <nav class="tgs" aria-label="Surface">
+   <button class="tg" data-go="human" aria-pressed="false">Human</button>
+   <button class="tg mono on" data-go="agents" aria-pressed="true">For agents</button>
+  </nav>
+ </header>
+
+ <main class="awrap">
+  <div class="cm"># proverka · machine surface · spec v0</div>
+  <div class="cm"># the record behind the card on the human page, read by machines.</div>
+  <div class="dr"># DATA: SAMPLE. no real verification runs exist yet. nothing below is a measurement.</div>
+
+  <h2 class="h2">## record · skl_0001 · SAMPLE</h2>
+  <pre class="code">{
+  "id": "skl_0001",
+  "name": "reorder_supplies",
+  "site": "shop.example.com",
+  "status": "verified",
+  "verified_at": "2026-12-19",
+  "next_check": "2026-12-20",
+  "survival_30d": 0.96,
+  "steps": [
+    { "n": 1, "op": "goto", "target": "/products/sample", "ok": true },
+    { "n": 2, "op": "click", "target": "button.add-to-cart", "ok": true },
+    { "n": 3, "op": "click", "target": "button[data-cta=checkout]", "ok": true, "repaired_from": "#checkout-btn" },
+    { "n": 4, "op": "submit", "target": "form#payment", "ok": true }
+  ],
+  "history": [
+    { "at": "2026-11-08", "verdict": "drift", "step": 3, "detail": "element not found: #checkout-btn" },
+    { "at": "2026-12-19", "verdict": "verified", "repaired": true }
+  ],
+  "stamp": "ПРОВЕРКА",
+  "sample": true
+}</pre>
+
+  <h2 class="h2">## registry · SAMPLE</h2>
+  <div class="reg">
+   <div class="rrow rhead"><span>id</span><span>skill</span><span>site</span><span>status</span><span>verified_at</span><span>survival_30d</span></div>
+   <div class="rrow"><span class="mu">skl_0001</span><span class="hi">reorder_supplies</span><span class="c-site">shop.example.com</span><span class="c-st ok">verified</span><span class="c-ver">2026-12-19</span><span class="c-sv">0.96</span></div>
+   <div class="rrow"><span class="mu">skl_0002</span><span class="hi">book_appointment</span><span class="c-site">clinic.example.org</span><span class="c-st ok">verified</span><span class="c-ver">2026-12-18</span><span class="c-sv">0.91</span></div>
+   <div class="rrow"><span class="mu">skl_0003</span><span class="hi">download_invoice</span><span class="c-site">billing.example.net</span><span class="c-st dr">stale</span><span class="c-ver">2026-11-30</span><span class="c-sv">0.62</span></div>
+   <div class="rrow"><span class="mu">skl_0004</span><span class="hi">submit_expense</span><span class="c-site">portal.example.com</span><span class="c-st ok">verified</span><span class="c-ver">2026-12-19</span><span class="c-sv">0.88</span></div>
+   <div class="rrow"><span class="mu">skl_0005</span><span class="hi">track_parcel</span><span class="c-site">ship.example.io</span><span class="c-st dr">repairing</span><span class="c-ver">2026-12-12</span><span class="c-sv">0.74</span></div>
+   <div class="rrow"><span class="mu">skl_0006</span><span class="hi">renew_permit</span><span class="c-site">city.example.gov</span><span class="c-st mu">unverified</span><span class="c-ver">—</span><span class="c-sv">—</span></div>
+  </div>
+
+  <h2 class="h2">## receipts · SAMPLE</h2>
+  <div class="rcpts">
+   <pre class="code">{
+  "receipt": "rcp_0004",
+  "skill": "skl_0003",
+  "verdict": "drift",
+  "checked_at": "2026-12-17T09:12:00Z",
+  "runner": "live",
+  "steps": { "passed": 2, "failed": 1, "skipped": 1 },
+  "drift": { "step": 3, "kind": "element_not_found", "target": "#download-pdf" },
+  "sample": true
+}</pre>
+   <pre class="code">{
+  "receipt": "rcp_0003",
+  "skill": "skl_0001",
+  "verdict": "verified",
+  "checked_at": "2026-12-19T09:14:00Z",
+  "runner": "live",
+  "steps": { "passed": 4, "failed": 0, "skipped": 0 },
+  "repair": { "step": 3, "from": "#checkout-btn", "to": "button[data-cta=checkout]" },
+  "stamp": "ПРОВЕРКА",
+  "sample": true
+}</pre>
+   <pre class="code">{
+  "receipt": "rcp_0002",
+  "skill": "skl_0001",
+  "verdict": "drift",
+  "checked_at": "2026-11-08T09:12:00Z",
+  "runner": "live",
+  "steps": { "passed": 2, "failed": 1, "skipped": 1 },
+  "drift": { "step": 3, "kind": "element_not_found", "target": "#checkout-btn" },
+  "sample": true
+}</pre>
+  </div>
+
+  <h2 class="h2">## endpoints · spec, not live · SAMPLE</h2>
+  <div class="reg">
+   <div class="erow"><span class="m">POST</span><span class="hi">/v1/skills</span><span class="ok">ingest</span><span class="e-sum">recording or trace in, normalized skill out → 201 skill</span></div>
+   <div class="erow"><span class="m">POST</span><span class="hi">/v1/skills/{id}/verify</span><span class="ok">verify</span><span class="e-sum">run once on the live site → 200 receipt</span></div>
+   <div class="erow"><span class="m">PUT</span><span class="hi">/v1/skills/{id}/watch</span><span class="ok">watch</span><span class="e-sum">schedule re-checks, alert on drift {every, webhook} → 200 watch</span></div>
+   <div class="erow"><span class="m">POST</span><span class="hi">/v1/skills/{id}/repair</span><span class="ok">repair</span><span class="e-sum">propose a patch for drifted steps, re-verify → 202 patch</span></div>
+   <div class="erow"><span class="m">POST</span><span class="hi">/v1/skills/{id}/port</span><span class="ok">port</span><span class="e-sum">export a stamped skill to a target runtime → 200 bundle</span></div>
+   <div class="erow"><span class="m">GET</span><span class="hi">/v1/skills</span><span class="mu">read</span><span class="e-sum">registry → 200 skill[]</span></div>
+   <div class="erow"><span class="m">GET</span><span class="hi">/v1/receipts/{id}</span><span class="mu">read</span><span class="e-sum">verification receipt → 200 receipt</span></div>
+  </div>
+
+  <h2 class="h2">## survival · TARGET, not measured</h2>
+  <div class="cm">survival_30d = share of scheduled re-checks still passing since the last stamp (draft definition). the curve is an illustrative target, drawn dashed because it is not data.</div>
+  <svg class="curve" viewBox="0 0 320 124" role="img" aria-label="Illustrative target survival curve. Not measured." font-family="'JetBrains Mono', monospace" font-size="9">
+   <line x1="30" y1="16" x2="30" y2="96" stroke="#3a3a3a" stroke-width="1"></line>
+   <line x1="30" y1="96" x2="312" y2="96" stroke="#3a3a3a" stroke-width="1"></line>
+   <path d="M30 22 C 90 24 150 30 210 40 S 290 54 312 58" fill="none" stroke="#ededed" stroke-width="1.5" stroke-dasharray="4 4"></path>
+   <text x="2" y="25" fill="#8a8a8a">1.0</text>
+   <text x="14" y="99" fill="#8a8a8a">0</text>
+   <text x="30" y="112" fill="#8a8a8a">0d</text>
+   <text x="312" y="112" fill="#8a8a8a" text-anchor="end">90d</text>
+   <text x="196" y="30" fill="#ededed">TARGET</text>
+  </svg>
+
+  <div class="cm" style="margin-top:34px"># end</div>
+ </main>
+</div>
+
+</div><!-- /stage -->
+
+<script>
+(function () {
+  var human = document.getElementById('surface-human');
+  var agents = document.getElementById('surface-agents');
+  var access = document.getElementById('access');
+
+  function show(mode, push) {
+    var toAgents = mode === 'agents';
+    var showEl = toAgents ? agents : human;
+    var hideEl = toAgents ? human : agents;
+    hideEl.hidden = true;
+    showEl.hidden = false;
+    if (access) access.hidden = toAgents;
+    document.querySelectorAll('[data-go]').forEach(function (b) {
+      var on = b.getAttribute('data-go') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    window.scrollTo(0, 0);
+    showEl.classList.remove('wipe');
+    void showEl.offsetWidth;
+    showEl.classList.add('wipe');
+    if (push) {
+      try { history.replaceState(null, '', toAgents ? '#agents' : '#'); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-go'), true); });
+  });
+
+  if (window.location.hash === '#agents') show('agents', false);
+
+  // replay the stamp moment
+  var cardbtn = document.getElementById('cardbtn');
+  var humanLayer = document.querySelector('.human');
+  cardbtn.addEventListener('click', function () {
+    var card = document.getElementById('card');
+    var stamp = card.querySelector('.stampw');
+    [card, stamp].forEach(function (el) { el.style.animation = 'none'; });
+    humanLayer.classList.remove('d0');
+    void card.offsetWidth;
+    [card, stamp].forEach(function (el) { el.style.animation = ''; });
+    humanLayer.classList.add('d0');
+  });
+})();
+</script>
+
+</body>
+</html>
